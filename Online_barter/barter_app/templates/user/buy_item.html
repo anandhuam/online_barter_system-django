@@ -1,0 +1,92 @@
+{% extends 'user/header.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="container-fluid bg-gradient-primary py-5 mb-5 text-white text-center"
+    style="background: linear-gradient(45deg, #67a3d7, #28a745);">
+    <h1 class="display-4 mt-5 text-dark" style="font-weight: 700;">Your Product List</h1>
+    <p class="lead mb-4" style="font-size: 1.2rem;">Browse and manage your listed items below. You can also request an exchange!</p>
+</div>
+
+<!-- Items and Request Section -->
+<div class="container">
+    <div class="row gy-5">
+
+        <!-- Combined Card for Item and Request -->
+        <div class="col-lg-12 col-md-12 mb-5 p-4 ">
+            <div class="card shadow-lg rounded-lg border-0">
+                <div class="row " style="background-color: rgb(160, 168, 165);">
+                   <!-- Product Details (col-lg-6) -->
+                        <div class="col-lg-6 p-4">
+                            <!-- Image with better style -->
+                            <img src="{{ item.image.url }}" class="img-fluid rounded-3 shadow-sm" alt="{{ item.title }}" width="350" height="100" style="object-fit: cover;">
+                            
+                            <!-- Posted By Section (Badge style) -->
+                            <p class="card-text badge" 
+                            style="font-size: 1rem; color: #406f0d; background-color: #e1f7d5; padding: 8px 12px; border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: transform 0.3s ease;">
+                                <strong>Posted By: </strong>
+                                <span style="font-weight: bold; color: #2e6a2f;">{{ item.user.Name }}</span>
+                            </p>
+                            
+                            <!-- Member Info Section -->
+                            <div class="member-info mt-4">
+                                <h2 class="card-title mb-3" style="font-size: 2rem; font-weight: 600; color: #141313; line-height: 1.3;">
+                                    {{ item.title }}
+                                </h2>
+                                
+                                <!-- Description -->
+                                <p class="card-text mb-4" style="font-size: 1.1rem; color: #555; line-height: 1.6;">
+                                    {{ item.description }}
+                                </p>
+                                
+                                <!-- Price -->
+                                <h4 class="card-text mb-3" style="font-size: 1.5rem; color: #1e8a37; font-weight: 600;">
+                                    <strong>Price: </strong>${{ item.price }}
+                                </h4>
+                                
+                                <!-- Category -->
+                                <p class="card-text mb-3" style="font-size: 1rem; color: #555;">
+                                    <strong>Category: </strong>{{ item.category.name }}
+                                </p>
+
+                                <!-- Availability Status -->
+                                <div class="social mb-3">
+                                    <span class="{% if item.status == 'Available' %}bg-success{% else %}bg-danger{% endif %} text-white p-2 rounded-pill font-weight-bold">
+                                        {{ item.status }}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    <!-- Request Form Section (col-lg-6, light green background) -->
+                    <div class="col-lg-6 p-4 bg-lightgreen mt-5 rounded-lg" style="box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.1); background-color: #d4edda;">
+                        <div class="card-header bg-primary text-white text-center rounded-lg">
+                            <h4 class="mb-0 text-dark" style="font-size: 1.5rem;">Request a Product</h4>
+                        </div>
+                        <div class="card-body">
+                            <form action="{% url 'buy_item' %}" method="POST">
+                                {% csrf_token %}
+                                <input type="hidden" value="{{item.item_id}}" name="item_id">
+                                <div class="form-group mb-3">
+                                    <label for="message" style="font-weight: 600;">Message</label>
+                                    <textarea class="form-control" id="message" name="message" rows="4" placeholder="Enter your message or request" required style="border-radius: 8px; border: 1px solid #ddd;"></textarea>
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="item_name" style="font-weight: 600;">Item Name</label> 
+                                    <input type="text" class="form-control" id="item_name" name="item_name" required placeholder="Enter the Product for exchange" style="border-radius: 8px; border: 1px solid #ddd;">
+                                </div>
+                                <button type="submit" class="btn btn-success btn-block py-2 mt-3" style="font-size: 1.1rem; border-radius: 8px;">
+                                    <i class="fas fa-paper-plane"></i> Submit Request
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock content %}

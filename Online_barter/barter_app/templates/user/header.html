@@ -1,0 +1,130 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Online Barter</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="{% static 'user/assets/img/favicon.png' %}" rel="icon">
+  <link href="{% static 'user/assets/img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{% static 'user/assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'user/assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'user/assets/vendor/aos/aos.css' %}" rel="stylesheet">
+  <link href="{% static 'user/assets/vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+  <link href="{% static 'user/assets/vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="{% static 'user/assets/css/main.css' %}" rel="stylesheet">
+
+ 
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center sticky-top " style="background-color: rgb(191, 225, 225); ">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+
+      <a href="{% url 'user_home' %}" class="logo d-flex align-items-center me-auto">
+    
+        <h1 class="sitename" style="font-size: 2.5rem; color: #03872b;">Online<i class="bi bi-arrow-left-right"></i>Barter</h1>
+
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="{% url 'user_home' %}" class="active">Dashboard</a></li>
+      
+          <li><a href="{% url 'item_list' %}">Shop</a></li> 
+      
+          <li class="dropdown">
+            <a href="#manage-products" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Manage Products</a>
+            <ul class="dropdown-menu">
+              <li><a href="{% url 'add_item' %}">Add New Item</a></li>
+              <li><a href="{% url 'my_item' %}">My Listings</a></li>
+            </ul>
+          </li>
+      
+          <li><a href="{% url 'product_request' %}">Product Requests</a></li>
+      
+          <li class="dropdown">
+            <a href="#history" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">History</a>
+            <ul class="dropdown-menu">
+              <li><a href="{% url 'product_history' %}">Sales History</a></li>
+              <li><a href="{% url 'purchase_history' %}">Purchase History</a></li>
+            </ul>
+          </li>
+      
+          <li><a href="{% url 'profile' %}">Profile</a></li>
+          <li><a href="{% url 'feedback' %}">feedback</a></li>
+        </ul>
+      
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+      
+      
+      
+
+      <a class="btn-getstarted" href="{% url 'user_logout' %}">Logout</a>
+
+    </div>
+  </header>
+
+
+
+
+
+
+      
+      {% block content %}
+        
+      {% endblock content %}
+        
+
+
+
+
+
+
+
+      <footer class="text-center py-3 bg-dark mt-5">
+        <p > <strong><h3 class="text-success">Online Barter System</h3></p>
+        <p class="text-success">Connecting communities through smart exchange</p>
+        <p class="text-success">Contact: support@barteronline.com</p>
+      </footer>
+      
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="{% static 'user/assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'user/assets/vendor/php-email-form/validate.js' %}"></script>
+  <script src="{% static 'user/assets/vendor/aos/aos.js' %}"></script>
+  <script src="{% static 'user/assets/vendor/glightbox/js/glightbox.min.js' %}"></script>
+  <script src="{% static 'user/assets/vendor/purecounter/purecounter_vanilla.js' %}"></script>
+  <script src="{% static 'user/assets/vendor/imagesloaded/imagesloaded.pkgd.min.js' %}"></script>
+  <script src="{% static 'user/assets/vendor/isotope-layout/isotope.pkgd.min.js' %}"></script>
+  <script src="{% static 'user/assets/vendor/swiper/swiper-bundle.min.js' %}"></script>
+
+  <!-- Main JS File -->
+  <script src="{% static 'user/assets/js/main.js' %}"></script>
+
+</body>
+
+</html>

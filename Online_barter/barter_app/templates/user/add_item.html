@@ -1,0 +1,107 @@
+{% extends 'user/header.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Section with Attractive Header -->
+<div class="container-fluid bg-gradient-primary py-5 mb-5 text-white text-center" style="background: linear-gradient(45deg, #67a3d7, #28a745);">
+    <h1 class="display-4 mt-5 text-dark" style="font-weight: 700;">Add Your Product </h1>
+
+    <p class="lead mb-4" style="font-size: 1.1rem; font-weight: 500;">Explore our diverse range of products, manage your items, and make purchases with ease.</p>
+</div>
+
+<!-- Message Display Section -->
+<div class="col-lg-5 m-auto">
+    {% if messages %}
+    <div id="messages-container" class="text-center mt-3">
+        {% for message in messages %}
+        <div class="alert alert-success p-3 mb-0" role="alert" style="font-size: 0.85rem; border-radius: 10px;">{{ message }}</div>
+        {% endfor %}
+    </div>
+    <script>
+        setTimeout(() => {
+            const container = document.getElementById('messages-container');
+            if (container) {
+                container.style.opacity = '0';
+                setTimeout(() => container.style.display = 'none', 500);
+            }
+        }, 3000); 
+    </script>
+    {% endif %}
+</div>
+
+<!-- Form Section -->
+<div class="col-lg-8 m-auto">
+    <div class="row justify-content-center">
+        <div class="col-md-12">
+            <div class="card shadow-lg border-0 rounded-3" style="border-radius: 15px;">
+                <div class="card-header bg-gradient-to-r from-blue-500 to-blue-700 text-white rounded-top text-center" style="padding: 20px;">
+                    <h5 class="mb-0" style="font-size: 1.5rem; font-weight: 600;">Add Item Details</h5>
+                </div>
+
+                <div class="card-body" style="padding: 25px; background-color: rgb(228, 234, 241);">
+                    <form method="POST" enctype="multipart/form-data" action="{% url 'add_item' %}">
+                        {% csrf_token %}
+
+                        <!-- Item Title and Description -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="title" class="form-label" style="font-size: 1rem; font-weight: 500;"><strong>Item Title</strong></label>
+                                <input type="text" class="form-control border-0 shadow-sm rounded-3" name="title" id="title" required placeholder="Enter item title" style="font-size: 1rem; padding: 12px;">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="description" class="form-label" style="font-size: 1rem; font-weight: 500;"><strong>Description</strong></label>
+                                <textarea class="form-control border-0 shadow-sm rounded-3" name="description" id="description" rows="3" required placeholder="Enter item description" style="font-size: 1rem; padding: 12px;"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Price and Category -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="price" class="form-label" style="font-size: 1rem; font-weight: 500;"><strong>Price</strong></label>
+                                <input type="number" step="0.01" class="form-control border-0 shadow-sm rounded-3" name="price" id="price" required placeholder="Enter price" style="font-size: 1rem; padding: 12px;">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="category" class="form-label" style="font-size: 1rem; font-weight: 500;"><strong>Category</strong></label>
+                                <select name="category" id="category" class="form-select shadow-sm rounded-3" required style="font-size: 1rem; padding: 12px;">
+                                    <option value="" disabled selected>Choose..</option>
+                                    {% for c in cat %}
+                                    <option value="{{ c.cat_id }}">{{ c.name }}</option>  
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Image Upload and Year of Use -->
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="mb-3">
+                                    <label for="image" class="form-label" style="font-size: 1rem; font-weight: 500;"><strong>Image</strong></label>
+                                    <input type="file" class="form-control border-0 shadow-sm rounded-3" name="image" id="image" accept="image/*" style="font-size: 1rem; padding: 12px;">
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="mb-3">
+                                    <label for="year_of_use" class="form-label" style="font-size: 1rem; font-weight: 500;"><strong>Year of Use</strong></label>
+                                    <input type="number" class="form-control border-0 shadow-sm rounded-3" name="year" id="year_of_use" style="font-size: 1rem; padding: 12px;" placeholder="Enter years">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn btn-primary w-100 py-2 mt-4 shadow-sm rounded-3" style="font-size: 1rem; padding: 14px 20px;">
+                            <i class="fas fa-plus-circle"></i> Add Item
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Include necessary JS for form validation -->
+<script src="{% static 'assets/Validation/jquery-1.11.1.min.js' %}"></script>
+<script src="{% static 'assets/Validation/jquery_validate.js' %}"></script>
+<script src="{% static 'assets/Validation/additional_validate.js' %}"></script>
+
+{% endblock content %}

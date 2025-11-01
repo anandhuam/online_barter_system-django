@@ -1,0 +1,78 @@
+{% extends 'user/header.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="container-fluid py-5 mb-5 text-center text-white" style="background: linear-gradient(45deg, #67a3d7, #28a745);">
+    <h1 class="display-4 font-weight-bold" style="font-family: 'Georgia', serif;">Your Product List</h1>
+    <p class="lead mb-4" style="font-family: 'Georgia', serif; font-style: italic;">View and manage your products below.</p>
+
+    <div class="col-5 mx-auto">
+        {% if messages %}
+        <div id="messages-container" style="transition: opacity 1s ease-out;">
+            {% for message in messages %}
+                <div class="alert alert-success p-2">{{ message }}</div>
+            {% endfor %}
+        </div>
+        <script>
+            setTimeout(() => {
+                const container = document.getElementById('messages-container');
+                if (container) {
+                    container.style.opacity = '0';
+                    setTimeout(() => container.style.display = 'none', 1000); 
+                }
+            }, 1200);
+        </script>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Product Cards Section -->
+<div class="container">
+    <div class="row gy-4">
+        {% if items %}
+            {% for item in items %}
+            <div class="col-lg-4 col-md-6">
+                <div class="card shadow-lg rounded-3 h-100" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="card-img-top d-flex justify-content-center align-items-center" style="height: 250px;">
+                        <img src="{{ item.image.url }}" class="img-fluid" alt="{{ item.title }}" style="object-fit: cover; width: 100%; height: 100%;">
+                    </div>
+
+                    <div class="card-body text-center">
+                        <h5 class="card-title mb-3 text-dark" style="font-size: 1.2rem; font-weight: bold;">
+                            <i class="fas fa-box-open" style="color: #ff6347;"></i> {{ item.title }}
+                        </h5>
+                        
+                        <p class="card-text mb-4 text-muted" style="font-size: 1rem;">{{ item.description|truncatewords:15 }}</p>
+
+                        <h5 class="card-text mb-3" style="font-size: 1.2rem; color: #28a745;">
+                            <strong>Price: </strong>${{ item.price }}
+                        </h5>
+
+                        <div class="badge mb-3">
+                            <span class="badge {% if item.status == 'Available' %}bg-success{% else %}bg-danger{% endif %} text-white rounded py-3 px-5" style="font-size: 1rem; font-weight: bold;">
+                                {{ item.status }}
+                            </span>
+                        </div>
+                        
+
+                        <p class="card-text" style="font-size: 1rem; color: #0d0303;">
+                            <strong>Category: </strong>{{ item.category.name }}
+                        </p>
+                        {% if item.status != 'Sold' %}
+                        <a href="{% url 'remove_item' %}?item_id={{item.item_id}}" class="btn btn-outline-danger btn-sm mt-2" onclick="return confirm('Are you sure you want to delete?')">
+                            <i class="fas fa-trash"></i> Delete
+                        </a>
+                        {% endif %}
+                    
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="text-center" style="font-size: 1.2rem; color: #555;">You have no items listed.</p>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock content %}

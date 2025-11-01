@@ -1,0 +1,100 @@
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- About Section -->
+<section id="about" class="about section bg-light py-5">
+  <div class="container section-title text-center" data-aos="fade-up">
+    <h2 class="display-4 text-primary mb-4">About the Barter System</h2>
+    <p class="lead text-muted mb-5">The barter system is an ancient method of exchange where goods and services are directly traded for other goods and services. It fosters trust and creates stronger connections between people.</p>
+  </div><!-- End Section Title -->
+
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-lg-6 position-relative" data-aos="fade-up" data-aos-delay="100">
+        <img src="{% static 'user/assets/img/about.png' %}" class="img-fluid rounded shadow-lg" alt="Barter System">
+      </div>
+
+      <div class="col-lg-6 content" data-aos="fade-up" data-aos-delay="200">
+        <h3 class="fw-bold mb-3">Rediscovering the Barter System: A Traditional Exchange Method</h3>
+        <p class="fst-italic text-muted mb-4">
+          The barter system was the earliest form of trade, where individuals exchanged goods and services without using money. It played a crucial role in the development of early economies.
+        </p>
+        <ul class="list-unstyled">
+          <li><i class="bi bi-check-circle-fill text-success"></i> <span>Facilitates direct exchange of goods and services.</span></li>
+          <li><i class="bi bi-check-circle-fill text-success"></i> <span>Relies on mutual agreement between parties involved.</span></li>
+          <li><i class="bi bi-check-circle-fill text-success"></i> <span>Helps when currency is unavailable or unstable.</span></li>
+        </ul>
+        <p class="mt-3">
+          The barter system encourages personal connections and fosters trust between people. Although largely replaced by monetary systems, bartering still plays a significant role in some communities and businesses today.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /About Section -->
+
+<!-- Featured Services Section -->
+<section id="featured-services" class="featured-services section py-5 bg-white">
+  <div class="container">
+    <div class="row gy-4">
+      
+      <!-- Service Item 1 -->
+      <div class="col-lg-4 d-flex" data-aos="fade-up" data-aos-delay="100">
+        <div class="service-item position-relative rounded shadow-sm overflow-hidden bg-light p-4">
+          <div class="icon  text-white  mb-3">
+            <i class="bi bi-phone icon fs-2"></i>
+          </div>
+          <h4 class="h5 fw-bold mb-3">Device Exchange</h4>
+          <p class="text-muted">Trade your old electronics with other users through our secure platform.</p>
+          <div class="service-details">
+            <p><strong>Eligibility:</strong> Anyone can list their old devices for trade, as long as they meet the platform's standards for functionality and condition.</p>
+            <p><strong>Security Features:</strong> Every trade is verified, ensuring that devices are in good working condition and free from any liabilities such as theft.</p>
+            <p><strong>How it Works:</strong> Simply list your old device, specify its condition and value, and browse available devices listed by other users. After agreeing on a trade, the platform arranges secure transactions.</p>
+            <p><strong>Benefits:</strong> You not only find a new device but also reduce the cost of acquiring new tech, making it more affordable for a wider audience. Plus, you help in reducing e-waste by promoting device reuse.</p>
+          </div>
+        </div>
+      </div><!-- End Service Item -->
+
+      <!-- Service Item 2 -->
+      <div class="col-lg-4 d-flex" data-aos="fade-up" data-aos-delay="200">
+        <div class="service-item position-relative rounded shadow-sm overflow-hidden bg-light p-4">
+          <div class="icon  text-white   mb-3">
+            <i class="bi bi-arrow-repeat icon fs-2"></i>
+          </div>
+          <h4 class="h5 fw-bold mb-3">Flexible Exchange Options</h4>
+          <p class="text-muted">Choose from various exchange options, including direct trades or multi-device swaps.</p>
+          <div class="service-details">
+            <p><strong>Direct Trade:</strong> Users can perform a one-to-one exchange, trading one device for another of equal or similar value.</p>
+            <p><strong>Multi-Device Swap:</strong> Trade multiple devices, or bundle accessories with your electronics for a more comprehensive trade.</p>
+            <p><strong>Partial Trades:</strong> Trade in a device and pay the difference for a more expensive one, making it flexible to fit within your budget.</p>
+            <p><strong>Customization:</strong> Choose your preferred trade type based on the devices you have and those you want, ensuring a tailored experience for each user.</p>
+            <p><strong>Secure Exchange Process:</strong> The platform offers user protection features, such as escrow services, to hold devices until both parties confirm the trade is complete.</p>
+          </div>
+        </div>
+      </div><!-- End Service Item -->
+
+      <!-- Service Item 3 -->
+      <div class="col-lg-4 d-flex" data-aos="fade-up" data-aos-delay="300">
+        <div class="service-item position-relative rounded shadow-sm overflow-hidden bg-light p-4">
+          <div class="icon  text-white  mb-3">
+            <i class="bi bi-clock icon fs-2"></i>
+          </div>
+          <h4 class="h5 fw-bold mb-3">Instant Matching</h4>
+          <p class="text-muted">Find a matching device in real-time and start your exchange within minutes.</p>
+          <div class="service-details">
+            <p><strong>Real-Time Matching:</strong> The platform scans listings and uses advanced algorithms to match your device with compatible trade offers instantly.</p>
+            <p><strong>Instant Notifications:</strong> Receive instant alerts when a matching device is found, ensuring you don't miss out on potential exchanges.</p>
+            <p><strong>Fast Transactions:</strong> After matching, the exchange process is streamlined for a quick transaction, avoiding delays or lengthy negotiations.</p>
+            <p><strong>User Interface:</strong> The platform's user-friendly interface makes it easy to view matched devices and choose the best trade offer.</p>
+            <p><strong>24/7 Availability:</strong> Instant matching is available at all hours, ensuring users can trade anytime, regardless of their location or time zone.</p>
+          </div>
+        </div>
+      </div><!-- End Service Item -->
+
+    </div>
+  </div>
+</section><!-- /Featured Services Section -->
+
+{% endblock content %}

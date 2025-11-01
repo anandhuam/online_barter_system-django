@@ -1,0 +1,156 @@
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+
+
+
+
+<main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section">
+
+      <div class="container">
+        <div class="row gy-4">
+            <div class="col-lg-6 order-2 order-lg-1 d-flex flex-column justify-content-center" data-aos="fade-up">
+                <h1>Trade Your Electronics with Ease</h1>
+                <p>We are a platform enabling users to exchange their electronic devices with others through a secure and efficient online barter system.</p>
+                <div class="d-flex">
+                    <a href="{% url 'user_login' %}" class="btn-get-started">Login</a>
+                </div>
+            </div>
+            <div class="col-lg-6 order-1 order-lg-2 hero-img" data-aos="zoom-out" data-aos-delay="100">
+                <img src="{% static 'user/assets/img/hero-img.png' %}" class="img-fluid animated" alt="">
+            </div>
+        </div>
+    </div>
+    
+
+    </section><!-- /Hero Section -->
+
+    <!-- Featured Services Section -->
+    <section id="featured-services" class="featured-services section">
+
+      <div class="container">
+  
+          <div class="row gy-4">
+  
+              <div class="col-lg-4 d-flex" data-aos="fade-up" data-aos-delay="100">
+                  <div class="service-item position-relative">
+                      <div class="icon"><i class="bi bi-phone icon"></i></div>
+                      <h4><a href="{% url 'about' %}" class="stretched-link">Device Exchange</a></h4>
+                      <p>Trade your old electronics with other users through our secure platform.</p>
+                  </div>
+              </div><!-- End Service Item -->
+  
+              <div class="col-lg-4 d-flex" data-aos="fade-up" data-aos-delay="200">
+                  <div class="service-item position-relative">
+                      <div class="icon"><i class="bi bi-arrow-repeat icon"></i></div>
+                      <h4><a href="{% url 'about' %}" class="stretched-link">Flexible Exchange Options</a></h4>
+                      <p>Choose from various exchange options, including direct trades or multi-device swaps.</p>
+                  </div>
+              </div><!-- End Service Item -->
+  
+              <div class="col-lg-4 d-flex" data-aos="fade-up" data-aos-delay="300">
+                  <div class="service-item position-relative">
+                      <div class="icon"><i class="bi bi-clock icon"></i></div>
+                      <h4><a href="{% url 'about' %}" class="stretched-link">Instant Matching</a></h4>
+                      <p>Find a matching device in real-time and start your exchange within minutes.</p>
+                  </div>
+              </div><!-- End Service Item -->
+  
+          </div>
+  
+      </div>
+  
+  </section><!-- /Featured Services Section -->
+  
+
+    <!-- About Section -->
+    <section id="about" class="about section">        
+      <!-- Section Title -->       
+      <div class="container section-title" data-aos="fade-up">         
+          <h2>About the Barter System</h2>         
+          <p>The barter system is an ancient method of exchange where goods and services are directly traded for other goods and services.</p>       
+      </div><!-- End Section Title -->        
+  
+      <div class="container">          
+          <div class="row gy-4">           
+              <div class="col-lg-6 position-relative align-self-start" data-aos="fade-up" data-aos-delay="100">             
+                  <img src="{% static 'user/assets/img/about.png' %}" class="img-fluid" alt="">             
+              </div>           
+  
+              <div class="col-lg-6 content" data-aos="fade-up" data-aos-delay="200">             
+                  <h3>Rediscovering the Barter System: A Traditional Exchange Method</h3>             
+                  <p class="fst-italic">               
+                      The barter system was the earliest form of trade where individuals exchanged goods and services without using money. It played a crucial role in the development of early economies.             
+                  </p>             
+                  <ul>               
+                      <li><i class="bi bi-check2-all"></i> <span>Facilitates direct exchange of goods and services.</span></li>               
+                      <li><i class="bi bi-check2-all"></i> <span>Relies on mutual agreement between parties involved.</span></li>               
+                      <li><i class="bi bi-check2-all"></i> <span>Helps when currency is unavailable or unstable.</span></li>             
+                  </ul>             
+                  <p>               
+                      The barter system encourages personal connections and fosters trust between people. Although largely replaced by monetary systems, bartering still plays a significant role in some communities and businesses today.             
+                  </p>           
+              </div>         
+          </div>        
+      </div>      
+  </section>
+  <!-- /About Section -->
+
+    <!-- Stats Section -->
+    <section id="stats" class="stats section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+    
+        <div class="row gy-4">
+    
+          <div class="col-lg-3 col-md-6">
+            <div class="stats-item text-center w-100 h-100">
+              <span data-purecounter-start="0" data-purecounter-end="3000" data-purecounter-duration="1" class="purecounter"></span>
+              <p>Active Users</p>
+            </div>
+          </div><!-- End Stats Item -->
+    
+          <div class="col-lg-3 col-md-6">
+            <div class="stats-item text-center w-100 h-100">
+              <span data-purecounter-start="0" data-purecounter-end="1500" data-purecounter-duration="1" class="purecounter"></span>
+              <p>Bartered Items</p>
+            </div>
+          </div><!-- End Stats Item -->
+    
+          <div class="col-lg-3 col-md-6">
+            <div class="stats-item text-center w-100 h-100">
+              <span data-purecounter-start="0" data-purecounter-end="8000" data-purecounter-duration="1" class="purecounter"></span>
+              <p>Total Trades</p>
+            </div>
+          </div><!-- End Stats Item -->
+    
+          <div class="col-lg-3 col-md-6">
+            <div class="stats-item text-center w-100 h-100">
+              <span data-purecounter-start="0" data-purecounter-end="120" data-purecounter-duration="1" class="purecounter"></span>
+              <p>Active Trade Offers</p>
+            </div>
+          </div><!-- End Stats Item -->
+    
+        </div>
+    
+      </div>
+    </section>
+    
+  
+    
+
+  </main>
+
+
+
+
+
+
+
+    
+{% endblock content %}
+    
